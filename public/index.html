@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1F4D2B">
+<meta name="robots" content="noindex">
+<title>Memória em Campo · Redação</title>
+<meta name="description" content="Portal de redação de uma página de Instagram sobre memória do futebol. Tem pauta semanal por quadro com banco de ideias, fila de aprovação de posts com aprovar, pedir ajuste ou recusar com comentário, e histórico de decisões com taxa de aprovação por formato. Visual de recorte de jornal e álbum de figurinhas, verde gramado e creme papel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--verde:#1F4D2B;--creme:#F2E8D5;--ouro:#E3A92B;--carimbo:#B23A2E;--tinta:#1A1A1A;
+--bg:light-dark(#F2E8D5,#122a19);--card:light-dark(#fbf6ea,#1a3823);--ink:light-dark(#1A1A1A,#F2E8D5);--mute:light-dark(#5b5446,#b9b09c);--line:light-dark(#d9ccb1,#2f5a3a);--stamp:light-dark(#B23A2E,#e06a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Courier Prime",ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+em,.it{font-family:"Playfair Display",Georgia,serif;font-style:italic}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:6px;border:2px solid var(--ink);background:transparent;padding:0 14px;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:6px;padding:8px 10px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--verde);color:var(--creme);border-bottom:6px solid var(--ouro)}
+.top{display:flex;gap:18px;align-items:center;padding:22px 0 16px}
+.top svg{flex:none;width:78px;height:78px}
+.top h1{font-size:clamp(32px,6vw,52px);color:var(--creme)}
+.top p{margin:4px 0 0;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;padding-bottom:14px}
+.stats b{font-family:Anton,sans-serif;font-weight:400;font-size:28px;color:var(--ouro);margin-right:6px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:12px 16px;font-family:Anton,sans-serif;font-size:20px;color:var(--creme);opacity:.75;border-radius:8px 8px 0 0}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+#aviso{display:none;background:var(--ouro);color:var(--tinta);padding:10px 16px;font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#F2E8D5"/><circle cx="50" cy="50" r="41" fill="none" stroke="#1F4D2B" stroke-width="3" stroke-dasharray="2 3"/><circle cx="50" cy="50" r="31" fill="#1F4D2B"/><text x="50" y="62" text-anchor="middle" font-family="Anton,Impact" font-size="32" fill="#E3A92B">MC</text><path id="arc" d="M18 50a32 32 0 0 1 64 0" fill="none"/><text font-family="Courier Prime,monospace" font-size="8.5" font-weight="700" fill="#1F4D2B"><textPath href="#arc" startOffset="50%" text-anchor="middle">ARQUIVO MC</textPath></text></svg>
+      <div><h1>Memória em Campo</h1><p class="it">A redação do arquivo afetivo do futebol.</p></div>
+    </div>
+    <div class="stats" id="stats"><span><b id="sPend">–</b>na fila</span><span><b id="sProntos">–</b>prontos p/ postar</span><span><b id="sTaxa">–</b>de aprovação</span></div>
+    <nav aria-label="Seções"><a href="#fila">Fila</a><a href="#pauta">Pauta</a><a href="#historico">Histórico</a></nav>
+  </div>
+</header>
+<div id="aviso" role="status"></div>
+<style>
+#login{display:none;max-width:420px;margin:40px auto;padding:0 16px}
+#login form{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);padding:20px}
+#login button{background:var(--verde);color:var(--creme);border-color:var(--verde)}
+#login p{margin:0;color:var(--mute)}
+</style>
+<section id="login"><form id="fLogin"><h2 style="font-size:30px">Entrar na redação</h2><p>Só quem tem a senha entra.</p>
+<input id="lSenha" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required><button type="submit">Entrar</button><p id="lErro" role="alert" style="color:var(--stamp)"></p></form></section>
+
+<style>
+main{padding:22px 0 60px}
+section[data-view]{display:none}section[data-view].on{display:block}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:20px;align-items:start}
+.post{position:relative;background:var(--card);border:1px solid var(--line);padding:18px 18px 16px;box-shadow:3px 4px 0 var(--line)}
+.post::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--ouro) 55%,transparent)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--mute)}
+.tag{background:var(--verde);color:var(--creme);padding:1px 8px;border-radius:3px;font-weight:700}
+.post h3{font-size:26px;margin:10px 0 8px}
+.arte{border-left:4px solid var(--ouro);padding:6px 10px;margin:10px 0;font-weight:700;white-space:pre-wrap}
+.bloco{margin:10px 0}.bloco h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.bloco h4 button{min-height:32px;font-size:13px;padding:0 10px;border-width:1.5px}
+.bloco p{margin:0;white-space:pre-wrap;font-size:15px}
+details.bloco summary{cursor:pointer;font-size:14px;color:var(--mute);font-weight:700;min-height:32px}
+.links{display:flex;flex-wrap:wrap;gap:10px;font-size:14px;margin:8px 0}
+.acoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.acoes textarea{grid-column:1/-1;min-height:64px;font-size:16px}
+.ok{background:var(--verde)!important;color:var(--creme)!important;border-color:var(--verde)!important}
+.aj{border-color:var(--ouro)!important}
+.no{border-color:var(--stamp)!important;color:var(--stamp)!important}
+.carimbo{position:absolute;top:14px;right:12px;transform:rotate(8deg);border:3px solid var(--stamp);color:var(--stamp);font-family:Anton,sans-serif;font-size:18px;padding:2px 10px;border-radius:4px;opacity:.9}
+.carimbo.c-aprovado,.carimbo.c-publicado{border-color:var(--verde);color:light-dark(var(--verde),#8fd19e)}
+.carimbo.c-ajuste{border-color:var(--ouro);color:light-dark(#8a5f05,var(--ouro))}
+.coment{font-size:14px;background:color-mix(in srgb,var(--ouro) 18%,transparent);padding:6px 8px;margin-top:8px}
+.vazio{border:2px dashed var(--line);padding:28px;text-align:center;color:var(--mute)}
+</style>
+<main class="wrap">
+<section data-view="fila">
+  <div class="filtros" id="fFila"></div>
+  <div class="lista" id="lFila"><p class="vazio">Abrindo o arquivo…</p></div>
+</section>
+
+<style>
+.semhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px}
+.semhead h2{font-size:clamp(26px,4vw,36px)}
+.semnav{display:flex;gap:6px}
+.mix{margin:6px 0 18px}
+.mixbar{display:flex;height:22px;border:2px solid var(--ink);overflow:hidden;position:relative}
+.mixbar i{display:block;height:100%}
+.mixbar .alvo{position:absolute;top:-2px;bottom:-2px;border-left:2px dashed var(--ink);border-right:2px dashed var(--ink);background:transparent}
+.mixleg{font-size:14px;color:var(--mute);margin-top:4px}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.semana{grid-template-columns:minmax(0,1fr)}}
+.dia{background:var(--card);border:1px solid var(--line);padding:10px;min-height:120px}
+.dia.hoje{outline:3px solid var(--ouro)}
+.dia h3{font-size:18px}
+.dia .d{font-size:13px;color:var(--mute)}
+.item{font-size:14px;margin-top:8px;padding:6px 8px;border-left:4px solid var(--verde);background:var(--bg)}
+.item.ideia{border-left-color:var(--ouro)}
+.item small{display:block;color:var(--mute)}
+.falta{font-size:13px;color:var(--stamp);margin-top:8px}
+.banco{margin-top:34px}
+.banco h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+form.nova{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:14px}
+form.nova .w{grid-column:1/-1}
+form.nova button{background:var(--verde);color:var(--creme);border-color:var(--verde)}
+.ideias{display:grid;gap:8px}
+.ideia-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);padding:10px 12px}
+.ideia-row p{margin:2px 0 0;font-size:14px;color:var(--mute);white-space:pre-wrap}
+.ideia-row .bt{display:flex;flex-wrap:wrap;gap:6px;justify-content:end}
+.ideia-row .bt button,.ideia-row .bt input{min-height:40px;font-size:14px;width:auto}
+.st{font-size:12px;font-weight:700;padding:1px 6px;border:1.5px solid currentColor;border-radius:3px}
+</style>
+<section data-view="pauta">
+  <div class="semhead"><h2 id="semTit">Semana</h2><div class="semnav"><button id="semAnt" aria-label="Semana anterior">←</button><button id="semHoje">Hoje</button><button id="semProx" aria-label="Próxima semana">→</button></div></div>
+  <div class="mix"><div class="mixbar" id="mixbar"></div><div class="mixleg" id="mixleg"></div></div>
+  <div class="semana" id="semana"></div>
+  <div class="banco">
+    <h2>Banco de ideias</h2>
+    <form class="nova" id="fIdeia">
+      <input class="w" id="iTit" placeholder="Ideia (ex.: Romário no Mundial de 94)" required aria-label="Ideia">
+      <select id="iQuadro" aria-label="Quadro"></select>
+      <input id="iData" type="date" aria-label="Data prevista (opcional)">
+      <input id="iLink" placeholder="Link de referência ou áudio (https://…)" aria-label="Link">
+      <textarea class="w" id="iNota" placeholder="Nota: ângulo, fonte, áudio em alta…" aria-label="Nota"></textarea>
+      <button type="submit">Guardar ideia</button>
+    </form>
+    <div class="filtros" id="fIdeias"></div>
+    <div class="ideias" id="lIdeias"></div>
+  </div>
+</section>
+
+<style>
+.placar{display:grid;gap:12px;margin-bottom:30px}
+.linha{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:12px;align-items:center}
+@media(max-width:600px){.linha{grid-template-columns:minmax(0,1fr) auto}.linha .barra{grid-column:1/-1;grid-row:2}}
+.linha strong{font-size:15px}
+.barra{display:flex;height:20px;background:var(--card);border:1px solid var(--line)}
+.barra i{display:block;height:100%}
+.auto{font-size:13px;font-weight:700;color:var(--verde);background:var(--ouro);padding:2px 8px;border-radius:3px;white-space:nowrap}
+:root[data-theme=dark] .auto{color:var(--tinta)}
+.leg{font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin:-18px 0 26px}
+.leg i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.linhaT{display:grid;gap:0;border-left:3px solid var(--verde);margin-left:6px}
+.ev{position:relative;padding:4px 0 16px 18px}
+.ev::before{content:"";position:absolute;left:-9px;top:10px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--verde)}
+.ev.d-recusado::before{border-color:var(--stamp)}.ev.d-ajuste::before{border-color:var(--ouro)}
+.ev small{color:var(--mute)}
+.ev p{margin:2px 0 0;font-size:15px}
+.export{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mute);font-size:14px}
+</style>
+<section data-view="historico">
+  <h2 style="font-size:clamp(26px,4vw,36px);margin-bottom:6px">O que você aprova</h2>
+  <p style="margin:0 0 20px;color:var(--mute)">Formato com 5 aprovações seguidas e nenhuma recusa vira candidato a publicação automática.</p>
+  <div class="placar" id="placar"></div>
+  <div class="leg"><span><i style="background:var(--verde)"></i>Aprovado</span><span><i style="background:var(--ouro)"></i>Pediu ajuste</span><span><i style="background:var(--carimbo)"></i>Recusado</span></div>
+  <h2 style="font-size:28px;margin-bottom:12px">Decisões</h2>
+  <div class="linhaT" id="linhaT"></div>
+  <div class="export"><button id="btnExport">Baixar backup (JSON)</button><span>Pauta, fila e histórico, pra levar junto se a página for vendida.</span></div>
+  <h2 style="font-size:28px;margin:30px 0 8px">Importar do Claude</h2>
+  <p style="margin:0 0 10px;color:var(--mute)">Cole aqui o pacote JSON que o Claude gerar no chat ({"posts":[…],"ideias":[…]}). Itens com o mesmo id são atualizados.</p>
+  <textarea id="impTxt" style="min-height:140px;font-size:14px" aria-label="JSON para importar"></textarea>
+  <div class="export" style="margin-top:10px"><button id="btnImp" class="ok">Importar</button><span id="impMsg"></span><button id="btnSair" style="margin-left:auto">Sair</button></div>
+</section>
+</main>
+
+<script>
+{
+const QUADROS=["Tweet com lance","Hoje na História","Camisas que Marcaram Época","Jogo Inesquecível","Quem é pelo detalhe","Complete a escalação","Por Onde Anda","Bastidor (eu apareço)","Outro"];
+const DIAS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const ST={pendente:"Pendente",ajuste:"Ajuste",aprovado:"Aprovado",recusado:"Recusado",publicado:"Publicado"};
+const IST={nova:"Nova","pra criar":"Pra criar",criada:"Criada",descartada:"Descartada"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=u=>typeof u==="string"&&u.startsWith("https://")?u:"";
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=s=>{const [y,m,d]=String(s||"").split("-").map(Number);return y?new Date(y,m-1,d):null};
+const fdata=s=>{const d=parse(s);return d?`${DIAS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`:"sem data"};
+const fhora=t=>t?new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+const $=id=>document.getElementById(id);
+
+let posts=[],ideias=[],decs=[],filtroFila="pendente",filtroIdeia="ativas",semIni=inicioSemana(new Date());
+function inicioSemana(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+
+$("iQuadro").innerHTML=QUADROS.map(q=>`<option>${esc(q)}</option>`).join("");
+
+function aviso(t){const a=$("aviso");a.textContent=t||"";a.style.display=t?"block":"none"}
+
+/* ---------- rotas ---------- */
+function rota(){const v=["fila","pauta","historico"].includes(location.hash.slice(1))?location.hash.slice(1):"fila";
+document.querySelectorAll("section[data-view]").forEach(s=>s.classList.toggle("on",s.dataset.view===v));
+document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+addEventListener("hashchange",rota);rota();
+
+/* ---------- topo ---------- */
+function stats(){const n=s=>posts.filter(p=>p.status===s).length;
+$("sPend").textContent=n("pendente");$("sProntos").textContent=n("aprovado");
+const ap=decs.filter(d=>d.decisao==="aprovado").length;$("sTaxa").textContent=decs.length?Math.round(ap/decs.length*100)+"%":"–"}
+
+/* ---------- fila ---------- */
+const FF=[["pendente","Pra decidir"],["ajuste","Em ajuste"],["aprovado","Prontos p/ postar"],["publicado","Publicados"],["todos","Todos"]];
+function renderFiltrosFila(){$("fFila").innerHTML=FF.map(([k,l])=>{const c=k==="todos"?posts.length:posts.filter(p=>p.status===k).length;return `<button data-f="${k}" aria-pressed="${filtroFila===k}">${l} (${c})</button>`}).join("")}
+function cardPost(p){
+  const arte=url(p.arte_url),ref=url(p.referencia);
+  const decidir=p.status==="pendente";
+  return `<article class="post" data-id="${esc(p.id)}">
+  ${p.status!=="pendente"?`<span class="carimbo c-${esc(p.status)}">${esc(ST[p.status]||p.status)}</span>`:""}
+  <div class="meta"><span class="tag">${esc(p.quadro)}</span><span>${esc(fdata(p.data))}</span><span>${esc(p.formato||"")}</span></div>
+  <h3>${esc(p.titulo)}</h3>
+  ${p.arte_texto?`<div class="arte">${esc(p.arte_texto)}</div>`:""}
+  ${p.legenda?`<div class="bloco"><h4>Legenda <button data-copy="legenda">Copiar</button></h4><p>${esc(p.legenda)}</p></div>`:""}
+  ${p.roteiro?`<details class="bloco"><summary>Roteiro / montagem</summary><p>${esc(p.roteiro)}</p></details>`:""}
+  ${p.credito?`<div class="bloco"><h4>Crédito</h4><p>${esc(p.credito)}</p></div>`:""}
+  <div class="links">${arte?`<a href="${esc(arte)}" target="_blank" rel="noopener">Abrir arte no Canva ↗</a>`:""}${ref?`<a href="${esc(ref)}" target="_blank" rel="noopener">Referência ↗</a>`:""}</div>
+  ${p.comentario?`<div class="coment"><b>Seu comentário:</b> ${esc(p.comentario)}</div>`:""}
+  ${decidir?`<div class="acoes"><textarea placeholder="Comentário (obrigatório para ajuste ou recusa)" aria-label="Comentário"></textarea>
+    <button class="ok" data-d="aprovado">Aprovar</button><button class="aj" data-d="ajuste">Ajustar</button><button class="no" data-d="recusado">Recusar</button></div>`:""}
+  ${p.status==="aprovado"?`<div class="acoes"><button class="ok" data-d="publicado" style="grid-column:1/-1">Marcar como publicado</button></div>`:""}
+  ${p.status==="ajuste"||p.status==="recusado"?`<div class="acoes"><button data-d="pendente" style="grid-column:1/-1">Voltar pra fila</button></div>`:""}
+  </article>`}
+function renderFila(){renderFiltrosFila();
+  const l=posts.filter(p=>filtroFila==="todos"||p.status===filtroFila).sort((a,b)=>(a.data||"9").localeCompare(b.data||"9"));
+  $("lFila").innerHTML=l.length?l.map(cardPost).join(""):`<p class="vazio">${filtroFila==="pendente"?"Fila vazia. Peça no chat: “gera os posts da semana da Memória em Campo”.":"Nada aqui."}</p>`}
+$("fFila").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b){filtroFila=b.dataset.f;renderFila()}});
+$("lFila").addEventListener("click",async e=>{
+  const card=e.target.closest(".post");if(!card)return;const p=posts.find(x=>x.id===card.dataset.id);if(!p)return;
+  const c=e.target.closest("button[data-copy]");
+  if(c){try{await navigator.clipboard.writeText(p[c.dataset.copy]||"");c.textContent="Copiado"}catch{c.textContent="Selecione e copie"}setTimeout(()=>c.textContent="Copiar",1600);return}
+  const b=e.target.closest("button[data-d]");if(!b)return;
+  const d=b.dataset.d,ta=card.querySelector("textarea"),com=ta?ta.value.trim():"";
+  if((d==="ajuste"||d==="recusado")&&!com){ta.focus();ta.placeholder="Diga o que mudar ou por que recusou";return}
+  b.disabled=true;
+  try{await api({acao:"status_post",id:p.id,status:d,comentario:com});await carregar()}
+  catch(err){b.disabled=false;aviso(err.message||"Não deu pra salvar agora. Tente de novo.")}
+});
+
+/* ---------- pauta ---------- */
+const ehTweet=q=>q==="Tweet com lance";
+function renderSemana(){
+  const dias=[...Array(7)].map((_,i)=>{const d=new Date(semIni);d.setDate(d.getDate()+i);return d});
+  const fim=dias[6];$("semTit").textContent=`Semana ${semIni.getDate()}/${semIni.getMonth()+1} a ${fim.getDate()}/${fim.getMonth()+1}`;
+  const hoje=ymd(new Date());let tw=0,qd=0;
+  $("semana").innerHTML=dias.map(d=>{const k=ymd(d);
+    const ps=posts.filter(p=>p.data===k&&p.status!=="recusado"),is=ideias.filter(i=>i.data===k&&i.status!=="criada"&&i.status!=="descartada");
+    ps.forEach(p=>ehTweet(p.quadro)?tw++:qd++);
+    const temHNH=ps.some(p=>p.quadro==="Hoje na História")||is.some(i=>i.quadro==="Hoje na História");
+    return `<div class="dia${k===hoje?" hoje":""}"><h3>${DIAS[d.getDay()]}</h3><div class="d">${d.getDate()}/${d.getMonth()+1}</div>
+    ${ps.map(p=>`<div class="item"><small>${esc(p.quadro)} · ${esc(ST[p.status])}</small>${esc(p.titulo)}</div>`).join("")}
+    ${is.map(i=>`<div class="item ideia"><small>Ideia · ${esc(i.quadro)}</small>${esc(i.titulo)}</div>`).join("")}
+    ${temHNH?"":`<div class="falta">Sem Hoje na História</div>`}</div>`}).join("");
+  const tot=tw+qd,pt=tot?tw/tot*100:0;
+  $("mixbar").innerHTML=tot?`<i style="width:${pt}%;background:var(--verde)"></i><i style="width:${100-pt}%;background:var(--ouro)"></i><span class="alvo" style="left:60%;width:10%"></span>`:`<span class="alvo" style="left:60%;width:10%"></span>`;
+  $("mixleg").textContent=tot?`Lances (tweet): ${Math.round(pt)}% · Quadros fixos: ${Math.round(100-pt)}% · meta: 60–70% lances (faixa tracejada) · ${tot} posts na semana`:"Nenhum post com data nesta semana. Meta: 60–70% lances, 30–40% quadros (faixa tracejada).";
+}
+$("semAnt").onclick=()=>{semIni.setDate(semIni.getDate()-7);renderSemana()};
+$("semProx").onclick=()=>{semIni.setDate(semIni.getDate()+7);renderSemana()};
+$("semHoje").onclick=()=>{semIni=inicioSemana(new Date());renderSemana()};
+
+const FI=[["ativas","Ativas"],["pra criar","Pra criar"],["criada","Criadas"],["descartada","Descartadas"]];
+function renderIdeias(){
+  $("fIdeias").innerHTML=FI.map(([k,l])=>`<button data-f="${k}" aria-pressed="${filtroIdeia===k}">${l}</button>`).join("");
+  const l=ideias.filter(i=>filtroIdeia==="ativas"?(i.status==="nova"||i.status==="pra criar"):i.status===filtroIdeia).sort((a,b)=>(b.criado||0)-(a.criado||0));
+  $("lIdeias").innerHTML=l.length?l.map(i=>{const lk=url(i.link);return `<div class="ideia-row" data-id="${esc(i.id)}"><div>
+    <span class="tag">${esc(i.quadro)}</span> <span class="st">${esc(IST[i.status]||i.status)}</span> ${i.data?`<small>${esc(fdata(i.data))}</small>`:""}
+    <div><b>${esc(i.titulo)}</b></div>${i.nota?`<p>${esc(i.nota)}</p>`:""}${lk?`<p><a href="${esc(lk)}" target="_blank" rel="noopener">${esc(lk.replace(/^https:\/\/(www\.)?/,"").slice(0,48))} ↗</a></p>`:""}</div>
+    <div class="bt">${i.status==="nova"?`<button data-a="pra criar">Pedir ao Claude</button>`:""}${i.status==="pra criar"?`<button data-a="nova">Desfazer</button>`:""}
+    <input type="date" value="${esc(i.data||"")}" aria-label="Agendar ideia">
+    ${i.status!=="descartada"?`<button data-a="descartada" aria-label="Descartar ideia">✕</button>`:`<button data-a="nova">Reativar</button>`}</div></div>`}).join(""):`<p class="vazio">Nenhuma ideia aqui.</p>`;
+}
+$("fIdeias").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b){filtroIdeia=b.dataset.f;renderIdeias()}});
+$("lIdeias").addEventListener("click",async e=>{const b=e.target.closest("button[data-a]");if(!b)return;const id=b.closest(".ideia-row").dataset.id;b.disabled=true;
+  try{await api({acao:"atualizar_ideia",id,campos:{status:b.dataset.a}});await carregar()}catch(err){b.disabled=false;aviso(err.message)}});
+$("lIdeias").addEventListener("change",async e=>{if(e.target.type!=="date")return;const id=e.target.closest(".ideia-row").dataset.id;
+  try{await api({acao:"atualizar_ideia",id,campos:{data:e.target.value}});await carregar()}catch(err){aviso(err.message)}});
+$("fIdeia").addEventListener("submit",async e=>{e.preventDefault();
+  const t=$("iTit").value.trim();if(!t)return;const lk=$("iLink").value.trim();
+  const btn=e.target.querySelector("button");btn.disabled=true;
+  try{await api({acao:"nova_ideia",ideia:{titulo:t,quadro:$("iQuadro").value,data:$("iData").value,link:lk.startsWith("https://")?lk:"",nota:$("iNota").value.trim()}});e.target.reset();await carregar()}
+  catch(err){aviso(err.message||"Não deu pra guardar a ideia.")}
+  btn.disabled=false});
+
+/* ---------- histórico ---------- */
+function renderHist(){
+  const por={};decs.slice().sort((a,b)=>a.em-b.em).forEach(d=>{(por[d.quadro]??=[]).push(d.decisao)});
+  const ks=Object.keys(por).sort((a,b)=>por[b].length-por[a].length);
+  $("placar").innerHTML=ks.length?ks.map(k=>{const a=por[k],n=a.length,c=s=>a.filter(x=>x===s).length;
+    const ult=a.slice(-5),auto=ult.length===5&&ult.every(x=>x==="aprovado")&&!a.includes("recusado");
+    const w=s=>c(s)/n*100;
+    return `<div class="linha"><strong>${esc(k)}</strong><div class="barra" role="img" aria-label="${c("aprovado")} aprovados, ${c("ajuste")} ajustes, ${c("recusado")} recusados"><i style="width:${w("aprovado")}%;background:var(--verde)"></i><i style="width:${w("ajuste")}%;background:var(--ouro)"></i><i style="width:${w("recusado")}%;background:var(--carimbo)"></i></div>
+    <span>${auto?`<span class="auto">Candidato a automático</span>`:`${Math.round(w("aprovado"))}% de ${n}`}</span></div>`}).join(""):`<p class="vazio">Ainda sem decisões. Aprove ou recuse algo na fila e o placar começa.</p>`;
+  const l=decs.slice().sort((a,b)=>b.em-a.em).slice(0,80);
+  $("linhaT").innerHTML=l.map(d=>`<div class="ev d-${esc(d.decisao)}"><small>${esc(fhora(d.em))} · ${esc(d.quadro)} · <b>${esc(ST[d.decisao]||d.decisao)}</b></small><p>${esc(d.titulo)}</p>${d.comentario?`<p class="it">“${esc(d.comentario)}”</p>`:""}</div>`).join("")||`<p style="color:var(--mute);margin-left:16px">—</p>`;
+}
+$("btnExport").onclick=()=>{const t=JSON.stringify({exportado:new Date().toString(),posts,ideias,decisoes:decs},null,1);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=`memoria-em-campo-backup-${ymd(new Date())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$("btnImp").onclick=async()=>{let j;try{j=JSON.parse($("impTxt").value)}catch{$("impMsg").textContent="JSON inválido. Cole o bloco inteiro que o Claude mandou.";return}
+  try{const r=await api({acao:"importar",posts:j.posts||[],ideias:j.ideias||[]});$("impMsg").textContent=`Importado: ${r.posts} posts, ${r.ideias} ideias.`;$("impTxt").value="";await carregar()}
+  catch(err){$("impMsg").textContent=err.message}};
+$("btnSair").onclick=async()=>{await fetch("/api/login",{method:"DELETE"});location.reload()};
+
+function tudo(){stats();renderFila();renderSemana();renderIdeias();renderHist()}
+renderSemana();renderIdeias();renderHist();
+
+/* ---------- dados ---------- */
+async function api(corpo){
+  const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo)});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){mostraLogin();throw new Error("Sessão expirou. Entre de novo.")}
+  if(!r.ok)throw new Error(j.erro||"Não deu pra salvar agora.");
+  return j}
+function mostraLogin(){$("login").style.display="block";document.querySelector("main").style.display="none";document.querySelector("nav").style.display="none"}
+function escondeLogin(){$("login").style.display="none";document.querySelector("main").style.display="";document.querySelector("nav").style.display=""}
+let carregando=false;
+async function carregar(){if(carregando)return;carregando=true;
+  try{const r=await fetch("/api/data",{cache:"no-store"});
+    if(r.status===401){mostraLogin();return}
+    const j=await r.json();if(!r.ok){aviso(j.erro||"Erro ao abrir o arquivo.");return}
+    escondeLogin();aviso("");posts=j.posts||[];ideias=j.ideias||[];decs=j.decisoes||[];tudo()}
+  catch{aviso("Sem conexão com o servidor. Tentando de novo…")}
+  finally{carregando=false}}
+$("fLogin").addEventListener("submit",async e=>{e.preventDefault();$("lErro").textContent="";const b=e.target.querySelector("button");b.disabled=true;
+  const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({senha:$("lSenha").value})}).catch(()=>null);
+  b.disabled=false;
+  if(r&&r.ok){$("lSenha").value="";carregar()}else{const j=r?await r.json().catch(()=>({})):{};$("lErro").textContent=j.erro||"Não deu pra entrar."}});
+carregar();
+const escrevendo=()=>[...document.querySelectorAll(".acoes textarea")].some(t=>t.value.trim());
+setInterval(()=>{if(!document.hidden&&!escrevendo())carregar()},30000);
+addEventListener("focus",()=>{if(!escrevendo())carregar()});
+}
+</script>
+</body>
+</html>

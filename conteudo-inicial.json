@@ -1,0 +1,122 @@
+{
+ "posts": [
+  {
+   "id": "p-20261215-pele70",
+   "titulo": "O gol que Pelé não fez",
+   "quadro": "Tweet com lance",
+   "formato": "Post tweet + vídeo curto",
+   "data": "2026-12-15",
+   "status": "pendente",
+   "criado": 1797276300000,
+   "arte_texto": "O gol mais bonito da história nem entrou.\n\nPelé x Mazurkiewicz, Copa de 1970. Quem viu, viu.",
+   "legenda": "Lembra disso? 👀\n\nSemifinal da Copa de 70, Brasil x Uruguai. Pelé recebe, o goleiro Mazurkiewicz sai, e o Rei nem toca na bola: deixa passar de um lado, corre do outro e bate cruzado… pra fora.\n\nTem gol que não precisa entrar pra ser eterno.\n\nVocê já tinha visto esse lance? Conta aqui 👇\n\n#futebolraiz #pele #copa1970 #memoriaemcampo",
+   "roteiro": "Template tweet (DAHdumZPiRQ). Texto do tweet = arte_texto. Vídeo: só o lance (máx. ~15 s), com nosso texto em cima. Sem narração da transmissão original se der pra trocar por áudio em alta.",
+   "credito": "Imagens: transmissão da Copa do Mundo de 1970 (FIFA). Clipe curto com comentário nosso.",
+   "arte_url": "https://www.canva.com/design/DAHdumZPiRQ/edit"
+  },
+  {
+   "id": "p-20261216-corinthians2012",
+   "titulo": "16/12/2012: o Bando de Loucos no Japão",
+   "quadro": "Hoje na História",
+   "formato": "Post único",
+   "data": "2026-12-16",
+   "status": "pendente",
+   "criado": 1797276300001,
+   "arte_texto": "HOJE NA HISTÓRIA · 16/12/2012\nCorinthians 1 x 0 Chelsea\nGuerrero, de cabeça. Bicampeão mundial em Yokohama.",
+   "legenda": "Do fundo do baú 📼\n\nHá 14 anos, o Corinthians parava o Chelsea em Yokohama. Gol de cabeça do Guerrero, Cássio fechando o gol e a Fiel invadindo o Japão.\n\nOnde você estava nesse dia?\n\n#hojenahistoria #corinthians #mundialdeclubes #memoriaemcampo",
+   "roteiro": "Template Hoje na História (DAHduprmY9w). Foto real do gol ou da comemoração, com crédito. Trocar a foto de IA do modelo.",
+   "credito": "Foto: agência (definir: Getty/AFP/Gazeta Press). Conferir direitos antes de postar.",
+   "arte_url": "https://www.canva.com/design/DAHduprmY9w/edit"
+  },
+  {
+   "id": "p-20261217-inter2006",
+   "titulo": "17/12/2006: Gabiru derruba o Barça",
+   "quadro": "Hoje na História",
+   "formato": "Post único",
+   "data": "2026-12-17",
+   "status": "pendente",
+   "criado": 1797276300002,
+   "arte_texto": "HOJE NA HISTÓRIA · 17/12/2006\nInternacional 1 x 0 Barcelona\nAdriano Gabiru, aos 37 do 2º tempo. O Inter é campeão do mundo.",
+   "legenda": "Quem viu, viu. 🏆\n\nO Barcelona de Ronaldinho era favoritaço. Mas aos 37 do segundo tempo apareceu Adriano Gabiru, e o Inter virou campeão do mundo em Yokohama.\n\nColorado, marca aquele amigo que chorou nesse dia 👇\n\n#hojenahistoria #internacional #mundialdeclubes #memoriaemcampo",
+   "roteiro": "Template Hoje na História (DAHduprmY9w). Foto real do gol do Gabiru ou da taça.",
+   "credito": "Foto: agência (definir). Conferir direitos antes de postar.",
+   "arte_url": "https://www.canva.com/design/DAHduprmY9w/edit"
+  },
+  {
+   "id": "p-20261218-camisa70",
+   "titulo": "A amarelinha de 1970",
+   "quadro": "Camisas que Marcaram Época",
+   "formato": "Carrossel 4 cards → Reels slideshow",
+   "data": "2026-12-18",
+   "status": "pendente",
+   "criado": 1797276300003,
+   "arte_texto": "CAMISAS QUE MARCARAM ÉPOCA\nBrasil · Copa de 1970\nA camisa que o mundo viu em cores pela primeira vez.",
+   "legenda": "Camisas que marcaram época 👕\n\nA Copa do México foi a primeira transmitida em cores, e o mundo descobriu o amarelo do Brasil de Pelé, Tostão, Gérson, Jairzinho e Rivellino.\n\nGola careca e escudo da CBD no peito. Simples assim.\n\nQual camisa da Seleção é a mais bonita pra você? 👇\n\n#camisasdefutebol #selecaobrasileira #copa1970 #memoriaemcampo",
+   "roteiro": "Template Camisas que Marcaram Época (DAHdut7CAjs). Card 1 capa · Card 2 detalhes (gola, escudo CBD) · Card 3 time campeão · Card 4 pergunta. Depois vira Reels slideshow com áudio em alta. Oportunidade de afiliado: link de retrô nos stories.",
+   "credito": "Fotos: arquivo (definir fonte). Sem fotos de IA no post final.",
+   "arte_url": "https://www.canva.com/design/DAHdut7CAjs/edit"
+  }
+ ],
+ "ideias": [
+  {
+   "id": "i-1996",
+   "titulo": "Série \"Estamos em 1996\"",
+   "quadro": "Outro",
+   "data": "",
+   "link": "",
+   "nota": "Postar como se fosse a época (ideia do @mlsin96). Pode virar uma semana temática: escalações, camisas e notícias de 96.",
+   "status": "nova",
+   "criado": 1797276400000
+  },
+  {
+   "id": "i-figurinha",
+   "titulo": "Figurinha do dia",
+   "quadro": "Outro",
+   "data": "",
+   "link": "",
+   "nota": "Uma figurinha antiga por dia, no estilo do @oldschoolpanini. Combina com a estética de álbum. Cuidado com a reprodução de figurinha oficial: usar foto nossa do álbum físico.",
+   "status": "nova",
+   "criado": 1797276400001
+  },
+  {
+   "id": "i-xi",
+   "titulo": "XI aleatório / Clubes XI",
+   "quadro": "Complete a escalação",
+   "data": "",
+   "link": "",
+   "nota": "Série de escalações, como os destaques da @enciclopedia_das_lendas. Gera comentário: “quem faltou?”",
+   "status": "nova",
+   "criado": 1797276400002
+  },
+  {
+   "id": "i-pernasdepau",
+   "titulo": "Pernas de pau dos anos 90",
+   "quadro": "Tweet com lance",
+   "data": "",
+   "link": "",
+   "nota": "Humor nostálgico com lances bisonhos, no ângulo do Crap 90s Football. Clipes curtos + texto nosso.",
+   "status": "nova",
+   "criado": 1797276400003
+  },
+  {
+   "id": "i-rosto",
+   "titulo": "Eu apresentando o arquivo",
+   "quadro": "Bastidor (eu apareço)",
+   "data": "",
+   "link": "",
+   "nota": "Aparecer de vez em quando (como no @futebolraiz_oficial): mostrar uma camisa antiga, contar uma memória de estádio.",
+   "status": "nova",
+   "criado": 1797276400004
+  },
+  {
+   "id": "i-minimanto",
+   "titulo": "Retrô infantil × camisa clássica",
+   "quadro": "Camisas que Marcaram Época",
+   "data": "",
+   "link": "",
+   "nota": "Ponte com a Mini Manto e com o afiliado: camisa histórica + versão infantil nos stories. O público é de pais.",
+   "status": "nova",
+   "criado": 1797276400005
+  }
+ ]
+}
