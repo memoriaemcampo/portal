@@ -21,10 +21,26 @@ Tudo fica neste repositório e numa conta de banco separada, então dá para tra
 
 No celular: abra o link e use *Adicionar à tela de início* para ter um atalho.
 
+## Conectar o Claude (MCP)
+
+Com isso o Claude lê a pauta e põe os posts direto na fila. Não precisa copiar JSON.
+
+1. **Segredo:** na Vercel, em *Settings → Environment Variables*, crie `MCP_SECRET` com uma sequência aleatória de **32 caracteres ou mais**, só letras e números.
+2. **Blob:** em *Storage → Create → Blob*, conecte ao projeto. É onde ficam as artes, e a Vercel cria `BLOB_READ_WRITE_TOKEN` sozinha.
+3. **Redeploy.**
+4. **No claude.ai:** em *Configurações → Conectores → Adicionar conector personalizado*:
+   - Nome: `Memória em Campo`
+   - URL: `https://SEU-DOMINIO/api/mcp/SEU_MCP_SECRET`
+5. Ative o conector no chat e peça: *"gera os posts da semana da Memória em Campo"*.
+
+O link do conector tem o segredo dentro, então trate como senha. Pelo MCP o Claude cria posts, refaz os que pediram ajuste e guarda a arte. **Aprovar, recusar e publicar continua sendo só no portal.**
+
+Ferramentas: `resumo`, `listar_posts`, `salvar_post`, `salvar_midia`, `listar_ideias`, `salvar_ideia`, `historico`.
+
 ## Como funciona o dia a dia
 
 - **Ideia → Claude:** no banco de ideias, marque **"Pedir ao Claude"**. No chat, peça: *"gera os posts da Memória em Campo"*, e cole as ideias marcadas, se precisar.
-- **Claude → Fila:** o Claude responde com um bloco JSON `{"posts":[…]}`. Cole em **Histórico → Importar do Claude**.
+- **Claude → Fila:** com o conector MCP ativo, os posts caem direto na fila, com a arte do Canva no card. Sem o conector, o Claude manda um bloco JSON para colar em **Histórico → Importar do Claude**.
 - **Você decide:** **Aprovar**, **Ajustar** (com comentário) ou **Recusar** (com comentário). O que pediu ajuste volta para o Claude com o seu comentário.
 - **Postar:** em *Prontos p/ postar*, copie a legenda, abra a arte no Canva e, depois de postar, toque em **Marcar como publicado**.
 - **Aprender:** o Histórico mostra a taxa de aprovação de cada quadro. Um quadro com 5 aprovações seguidas e nenhuma recusa vira *candidato a automático*.

@@ -86,6 +86,8 @@ details.bloco summary{cursor:pointer;font-size:14px;color:var(--mute);font-weigh
 .carimbo{position:absolute;top:14px;right:12px;transform:rotate(8deg);border:3px solid var(--stamp);color:var(--stamp);font-family:Anton,sans-serif;font-size:18px;padding:2px 10px;border-radius:4px;opacity:.9}
 .carimbo.c-aprovado,.carimbo.c-publicado{border-color:var(--verde);color:light-dark(var(--verde),#8fd19e)}
 .carimbo.c-ajuste{border-color:var(--ouro);color:light-dark(#8a5f05,var(--ouro))}
+.midia{display:block;margin:10px -4px;border:6px solid #fff;box-shadow:0 2px 0 var(--line);transform:rotate(-.6deg);background:#fff}.midia img{display:block;width:100%;height:auto}
+.extras{display:flex;gap:6px;overflow-x:auto;margin:-2px 0 8px}.extras img{height:72px;width:auto;border:3px solid #fff}
 .coment{font-size:14px;background:color-mix(in srgb,var(--ouro) 18%,transparent);padding:6px 8px;margin-top:8px}
 .vazio{border:2px dashed var(--line);padding:28px;text-align:center;color:var(--mute)}
 </style>
@@ -221,11 +223,13 @@ function cardPost(p){
   ${p.status!=="pendente"?`<span class="carimbo c-${esc(p.status)}">${esc(ST[p.status]||p.status)}</span>`:""}
   <div class="meta"><span class="tag">${esc(p.quadro)}</span><span>${esc(fdata(p.data))}</span><span>${esc(p.formato||"")}</span></div>
   <h3>${esc(p.titulo)}</h3>
-  ${p.arte_texto?`<div class="arte">${esc(p.arte_texto)}</div>`:""}
+  ${url(p.midia_url)?`<a class="midia" href="${esc(url(p.midia_url))}" target="_blank" rel="noopener"><img src="${esc(url(p.midia_url))}" alt="Arte do post" loading="lazy"></a>`:""}
+  ${(p.midia_extra||[]).filter(url).length?`<div class="extras">${p.midia_extra.filter(url).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Slide extra" loading="lazy"></a>`).join("")}</div>`:""}
+  ${p.arte_texto&&!url(p.midia_url)?`<div class="arte">${esc(p.arte_texto)}</div>`:""}
   ${p.legenda?`<div class="bloco"><h4>Legenda <button data-copy="legenda">Copiar</button></h4><p>${esc(p.legenda)}</p></div>`:""}
   ${p.roteiro?`<details class="bloco"><summary>Roteiro / montagem</summary><p>${esc(p.roteiro)}</p></details>`:""}
   ${p.credito?`<div class="bloco"><h4>Crédito</h4><p>${esc(p.credito)}</p></div>`:""}
-  <div class="links">${arte?`<a href="${esc(arte)}" target="_blank" rel="noopener">Abrir arte no Canva ↗</a>`:""}${ref?`<a href="${esc(ref)}" target="_blank" rel="noopener">Referência ↗</a>`:""}</div>
+  <div class="links">${url(p.midia_url)?`<a href="${esc(url(p.midia_url))}" download target="_blank" rel="noopener">Baixar arte ↓</a>`:""}${arte?`<a href="${esc(arte)}" target="_blank" rel="noopener">Abrir no Canva ↗</a>`:""}${ref?`<a href="${esc(ref)}" target="_blank" rel="noopener">Referência ↗</a>`:""}</div>
   ${p.comentario?`<div class="coment"><b>Seu comentário:</b> ${esc(p.comentario)}</div>`:""}
   ${decidir?`<div class="acoes"><textarea placeholder="Comentário (obrigatório para ajuste ou recusa)" aria-label="Comentário"></textarea>
     <button class="ok" data-d="aprovado">Aprovar</button><button class="aj" data-d="ajuste">Ajustar</button><button class="no" data-d="recusado">Recusar</button></div>`:""}

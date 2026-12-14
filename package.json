@@ -4,8 +4,11 @@
   "private": true,
   "type": "module",
   "description": "Portal de pauta, aprovação e histórico da página Memória em Campo",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
-    "@upstash/redis": "^1.34.3"
+    "@upstash/redis": "^1.34.3",
+    "@vercel/blob": "^2.9.0"
   }
 }

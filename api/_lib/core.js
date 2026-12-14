@@ -59,6 +59,8 @@ export function limpaPost(p = {}) {
     credito: txt(p.credito, 500),
     arte_url: link(p.arte_url),
     referencia: link(p.referencia),
+    midia_url: link(p.midia_url),
+    midia_extra: Array.isArray(p.midia_extra) ? p.midia_extra.map(link).filter(Boolean).slice(0, 10) : [],
     comentario: txt(p.comentario, 1000),
     criado: num(p.criado) || Date.now(),
     decidido: num(p.decidido),
@@ -77,7 +79,7 @@ export function limpaIdeia(i = {}) {
     criado: num(i.criado) || Date.now(),
   };
 }
-export { ST_POST, ST_IDEIA };
+export { ST_POST, ST_IDEIA, QUADROS };
 
 export async function lerTudo() {
   const [p, i, d] = await Promise.all([redis.hgetall(K.posts), redis.hgetall(K.ideias), redis.hgetall(K.decisoes)]);
