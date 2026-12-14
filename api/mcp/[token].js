@@ -125,7 +125,7 @@ async function chamar(nome, a = {}) {
     try { u = new URL(a.url); } catch { throw new Error("URL inválida."); }
     if (u.protocol !== "https:" || !(u.hostname === "canva.com" || u.hostname.endsWith(".canva.com")))
       throw new Error("Só aceito exports do Canva (https://export-download.canva.com/...).");
-    if (!process.env.BLOB_READ_WRITE_TOKEN) throw new Error("Falta conectar o Vercel Blob ao projeto (Storage → Blob).");
+    if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.BLOB_STORE_ID) throw new Error("Falta conectar o Vercel Blob ao projeto (Storage → Blob).");
     const r = await fetch(u, { redirect: "follow" });
     if (!r.ok) throw new Error("Não consegui baixar a imagem (" + r.status + "). O link do export expira em algumas horas: exporte de novo.");
     const tipo = (r.headers.get("content-type") || "").split(";")[0];
